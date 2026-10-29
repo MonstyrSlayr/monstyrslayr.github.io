@@ -16,10 +16,11 @@ names, links, descriptions, images, level_available, x_size, y_size = [], [], []
 url_starter = "https://mysingingmonsters.fandom.com"
 headers = {
     "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) "
-        "Gecko/20100101 Firefox/121.0"
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:158.0) "
+        "Gecko/20100101 Firefox/158.0"
     ),
     "Accept-Language": "en-US,en;q=0.9",
+    "Host": "mysingingmonsters.fandom.com"
 }
 resp = None
 requested = False

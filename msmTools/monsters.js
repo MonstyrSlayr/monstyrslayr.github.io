@@ -408,7 +408,7 @@ export async function getMonsters(isLocal = false)
 			{
 				monster.class = MCLASS.SHUGAFAM;
 			}
-			else if (monster.identifier == 9 || monster.identifier >= 23)
+			else if (monster.identifier == 9 || monster.identifier >= 21)
 			{
 				monster.class = MCLASS.BBSQUAD;
 			}
