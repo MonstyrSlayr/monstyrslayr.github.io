@@ -154,6 +154,7 @@ monster_portrait_square_bn_rare.webp
 monster_portrait_square_br.webp
 monster_portrait_square_br_rare.webp
 monster_portrait_square_bw.webp
+monster_portrait_square_bw_epic.webp
 monster_portrait_square_bw_rare.webp
 monster_portrait_square_b_epic.webp
 monster_portrait_square_b_rare.webp
@@ -310,6 +311,7 @@ monster_portrait_square_i14_maj.webp
 monster_portrait_square_i14_min.webp
 monster_portrait_square_i15_maj.webp
 monster_portrait_square_i15_min.webp
+monster_portrait_square_INS_01.webp
 monster_portrait_square_j.webp
 monster_portrait_square_jk.webp
 monster_portrait_square_jkl.webp
@@ -415,6 +417,8 @@ monster_portrait_square_q02_epic.webp
 monster_portrait_square_q03.webp
 monster_portrait_square_q03_epic.webp
 monster_portrait_square_q04.webp
+monster_portrait_square_q04_epic.webp
+monster_portrait_square_q04_rare.webp
 monster_portrait_square_q05.webp
 monster_portrait_square_q05_rare.webp
 monster_portrait_square_q06.webp
@@ -422,6 +426,7 @@ monster_portrait_square_q06_rare.webp
 monster_portrait_square_q07.webp
 monster_portrait_square_q07_rare.webp
 monster_portrait_square_q25.webp
+monster_portrait_square_q26.webp
 monster_portrait_square_r.webp
 monster_portrait_square_rv.webp
 monster_portrait_square_rvw.webp
@@ -557,6 +562,7 @@ monster_portrait_square_u18.webp
 monster_portrait_square_u18_epic.webp
 monster_portrait_square_u18_rare.webp
 monster_portrait_square_u19.webp
+monster_portrait_square_u19_epic.webp
 monster_portrait_square_u19_rare.webp
 monster_portrait_square_u20.webp
 monster_portrait_square_u20_epic.webp

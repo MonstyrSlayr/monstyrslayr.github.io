@@ -1,3 +1,5 @@
+//#region RARITY------------------------------------------------
+
 // DO NOT MODIFY NAMES
 // IT WILL MESS WITH MSM SUDOKU
 const RARITY = Object.freeze
@@ -15,6 +17,15 @@ const RARITY = Object.freeze
 	ASTRAL: "Astral" // dipster only
 });
 
+export function getRarities()
+{
+	return RARITY;
+}
+
+//#endregion
+
+//#region CLASS-------------------------------------------------
+
 const MCLASS = Object.freeze
 ({
     NATURAL: "Natural",
@@ -24,8 +35,9 @@ const MCLASS = Object.freeze
 	SEASONAL: "Seasonal",
 	ETHEREAL: "Ethereal",
 	SUPERNATURAL: "Supernatural",
-	SHUGAFAM: "Shugafam",
 	WERDO: "Werdo",
+	VERCHUOSO: "Verchuoso",
+	SHUGAFAM: "Shugafam",
 	BBSQUAD: "bb$quad",
 	LEGENDARY: "Unknown Legendary",
 	CELESTIAL: "Celestial",
@@ -35,6 +47,26 @@ const MCLASS = Object.freeze
 	PAIRONORMAL: "Paironormal",
 	PRIMORDIAL: "Primordial"
 });
+
+export function getClasses()
+{
+	return MCLASS;
+}
+
+export function getLegendaryClasses()
+{
+	return [
+		MCLASS.LEGENDARY,
+		MCLASS.WERDO,
+		MCLASS.VERCHUOSO,
+		MCLASS.SHUGAFAM,
+		MCLASS.BBSQUAD
+	]
+}
+
+//#endregion
+
+//#region ELEMENT-----------------------------------------------
 
 export class ElementSigil // dumb name bc "element" will get confusing with HTML stuff
 {
@@ -93,6 +125,11 @@ const elementSigils =
 	new ElementSigil("Depths", "https://monstyrslayr.github.io/msmTools/img/sigil/Paironormal - Depths.png", "#ff34fe"),
 ];
 
+export function getElements() // DOES NOT get seasonal elements
+{
+	return elementSigils;
+}
+
 const seasonalElementSigils =
 [
 	new ElementSigil("Spooktacle", "https://monstyrslayr.github.io/msmTools/img/sigil/Seasonal (Core) - Spooktacle.png"),
@@ -112,10 +149,19 @@ const seasonalElementSigils =
 	new ElementSigil("Perplexplore", "https://monstyrslayr.github.io/msmTools/img/sigil/Seasonal (Aux.) - Perplexplore.png"),
 ];
 
+export function getSeasonalElements()
+{
+	return seasonalElementSigils;
+}
+
 export function stringToElementSigil(daStr)
 {
-	return elementSigils.find((sigil) => sigil.name == daStr);
+	return [...elementSigils, ...seasonalElementSigils].find((sigil) => sigil.name == daStr);
 }
+
+//#endregion
+
+//#region ISLAND------------------------------------------------
 
 export class Island
 {
@@ -205,6 +251,15 @@ function islandStringsToSet(daArr)
 	return daSet;
 }
 
+export function getIslands()
+{
+	return islands;
+}
+
+//#endregion
+
+//#region ACT---------------------------------------------------
+
 export class Act // tion lawsuit
 {
 	name;
@@ -242,20 +297,14 @@ function actNamesToSet(daArr)
 	return daSet;
 }
 
-export class Monster
+export function getActs()
 {
-	name;
-	rarity;
-	class;
-	identifier;
-	elements;
-	islands;
-	acts;
-	likes;
-	bio;
-	egg = null;
-	breedingCombos;
+	return acts;
 }
+
+//#endregion
+
+//#region DECORATION--------------------------------------------
 
 class Decoration
 {
@@ -264,47 +313,6 @@ class Decoration
 	y_size;
 	image;
 	description;
-}
-
-class Like
-{
-	name;
-	island;
-	isDecoration;
-	obj;
-
-	constructor(name, island)
-	{
-		this.name = name;
-		this.island = island;
-		this.isDecoration = true;
-		this.obj = null;
-	}
-}
-
-class BreedingCombo
-{
-	monsterStrings;
-	island;
-
-	constructor(monsterStrings, island)
-	{
-		this.monsterStrings = monsterStrings;
-		this.island = island;
-		this.monsters = new Set();
-	}
-}
-
-class InventoryEgg
-{
-	name;
-	count;
-
-	constructor(name, count)
-	{
-		this.name = name;
-		this.count = count;
-	}
 }
 
 export async function getDecorations()
@@ -338,6 +346,66 @@ export async function getDecorations()
 	}
 
 	return decorations;
+}
+
+//#endregion
+
+class Like
+{
+	name;
+	island;
+	isDecoration;
+	obj;
+
+	constructor(name, island)
+	{
+		this.name = name;
+		this.island = island;
+		this.isDecoration = true;
+		this.obj = null;
+	}
+}
+
+//#region MONSTER-----------------------------------------------
+
+export class Monster
+{
+	name;
+	rarity;
+	class;
+	identifier;
+	elements;
+	islands;
+	acts;
+	likes;
+	bio;
+	egg = null;
+	breedingCombos;
+}
+
+class BreedingCombo
+{
+	monsterStrings;
+	island;
+
+	constructor(monsterStrings, island)
+	{
+		this.monsterStrings = monsterStrings;
+		this.island = island;
+		this.monsters = new Set();
+	}
+}
+
+class InventoryEgg
+{
+	name;
+	count;
+
+	constructor(name, count)
+	{
+		this.name = name;
+		this.count = count;
+	}
 }
 
 export async function getMonsters(isLocal = false)
@@ -424,6 +492,18 @@ export async function getMonsters(isLocal = false)
 			monster.identifier = parseInt(monster.elementString.replace("x", ""));
 			monster.elements.add(stringToElementSigil("Titansoul"));
 		}
+		else if (monster.elementString.startsWith("VOC"))
+		{
+			monster.class = MCLASS.WERDO;
+			monster.identifier = parseInt(monster.id.replace("VOC_", ""));
+			monster.elements.add(stringToElementSigil("Legendary"));
+		}
+		else if (monster.elementString.startsWith("INS"))
+		{
+			monster.class = MCLASS.VERCHUOSO;
+			monster.identifier = parseInt(monster.id.replace("INS_", ""));
+			monster.elements.add(stringToElementSigil("Legendary"));
+		}
 		else if (monster.elementString.startsWith("i"))
 		{
 			monster.class = MCLASS.PAIRONORMAL;
@@ -440,12 +520,6 @@ export async function getMonsters(isLocal = false)
 
 			if ([4, 7, 9, 10, 12, 13, 14, 15].includes(monster.identifier))
 				monster.elements.add(stringToElementSigil("Depths"));
-		}
-		else if (monster.elementString.startsWith("VOC"))
-		{
-			monster.class = MCLASS.WERDO;
-			monster.identifier = parseInt(monster.id.replace("VOC_", ""));
-			monster.elements.add(stringToElementSigil("Legendary"));
 		}
 		else if (monster.elementString.startsWith("prm"))
 		{
@@ -915,30 +989,7 @@ export async function getMonsters(isLocal = false)
 	return existingMonsters;
 }
 
-export function getRarities()
-{
-	return RARITY;
-}
-
-export function getClasses()
-{
-	return MCLASS;
-}
-
-export function getElements() // DOES NOT get seasonal elements
-{
-	return elementSigils;
-}
-
-export function getIslands()
-{
-	return islands;
-}
-
-export function getActs()
-{
-	return acts;
-}
+//#endregion
 
 // const allMonsters = await getMonsters();
 // console.log(allMonsters.filter((monster) => monster.rarity == RARITY.EPIC && monster.class == MCLASS.SUPERNATURAL));

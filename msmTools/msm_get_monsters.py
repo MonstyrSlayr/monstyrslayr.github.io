@@ -13,11 +13,12 @@ names, links, islands_lists, acts_lists, likes_lists, bios, first_discovered, ti
 url_starter = "https://mysingingmonsters.fandom.com"
 headers = {
     "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:158.0) "
-        "Gecko/20100101 Firefox/158.0"
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) "
+        "Gecko/20100101 Firefox/159.0"
     ),
     "Accept-Language": "en-US,en;q=0.9",
-    "Host": "mysingingmonsters.fandom.com"
+    "Host": "mysingingmonsters.fandom.com",
+    "Referer": "https://mysingingmonsters.fandom.com/"
 }
 resp = None
 requested = False
