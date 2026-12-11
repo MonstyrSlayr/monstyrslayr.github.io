@@ -334,6 +334,7 @@ monster_portrait_square_j_rare.webp
 monster_portrait_square_k.webp
 monster_portrait_square_kl.webp
 monster_portrait_square_klm.webp
+monster_portrait_square_klm_rare.webp
 monster_portrait_square_kl_epic.webp
 monster_portrait_square_kl_rare.webp
 monster_portrait_square_km.webp
@@ -358,6 +359,7 @@ monster_portrait_square_nv_rare.webp
 monster_portrait_square_nw.webp
 monster_portrait_square_nw_rare.webp
 monster_portrait_square_ny.webp
+monster_portrait_square_ny_epic.webp
 monster_portrait_square_ny_rare.webp
 monster_portrait_square_n_epic.webp
 monster_portrait_square_n_rare.webp

@@ -165,14 +165,16 @@ export function stringToElementSigil(daStr)
 
 export class Island
 {
+	id;
 	name;
 	codename;
 	symbol;
 	hasLikes;
 	unreleased;
 
-	constructor(name, codename, symbol, hasLikes = true, unreleased = false)
+	constructor(id, name, codename, symbol, hasLikes = true, unreleased = false)
 	{
+		this.id = id;
 		this.name = name;
 		this.codename = codename;
 		this.symbol = symbol;
@@ -185,49 +187,49 @@ export class Island
 
 const islands =
 [
-	new Island("Plant Island", "Plant", "https://monstyrslayr.github.io/msmTools/img/island/Plant.png"),
-	new Island("Cold Island", "Cold", "https://monstyrslayr.github.io/msmTools/img/island/Cold.png"),
-	new Island("Air Island", "Air", "https://monstyrslayr.github.io/msmTools/img/island/Air.png"),
-	new Island("Water Island", "Water", "https://monstyrslayr.github.io/msmTools/img/island/Water.png"),
-	new Island("Earth Island", "Earth", "https://monstyrslayr.github.io/msmTools/img/island/Earth.png"),
+	new Island(1, "Plant Island", "Plant", "https://monstyrslayr.github.io/msmTools/img/island/Plant.png"),
+	new Island(2, "Cold Island", "Cold", "https://monstyrslayr.github.io/msmTools/img/island/Cold.png"),
+	new Island(3, "Air Island", "Air", "https://monstyrslayr.github.io/msmTools/img/island/Air.png"),
+	new Island(4, "Water Island", "Water", "https://monstyrslayr.github.io/msmTools/img/island/Water.png"),
+	new Island(5, "Earth Island", "Earth", "https://monstyrslayr.github.io/msmTools/img/island/Earth.png"),
 
-	new Island("Shugabush Island", "Shugabush", "https://monstyrslayr.github.io/msmTools/img/island/Shugabush.png"),
-	new Island("bbli$zard Island", "bbli$zard", "https://monstyrslayr.github.io/msmTools/img/island/bbli$zard.png"),
+	new Island(8, "Shugabush Island", "Shugabush", "https://monstyrslayr.github.io/msmTools/img/island/Shugabush.png"),
+	new Island(32, "bbli$zard Island", "bbli$zard", "https://monstyrslayr.github.io/msmTools/img/island/bbli$zard.png"),
 
-	new Island("The Colossingum", "Colossingum", "https://monstyrslayr.github.io/msmTools/img/island/Colossingum.png", false),
-	new Island("Gold Island", "Gold", "https://monstyrslayr.github.io/msmTools/img/island/Gold.png", false),
+	new Island(20, "The Colossingum", "Colossingum", "https://monstyrslayr.github.io/msmTools/img/island/Colossingum.png", false),
+	new Island(6, "Gold Island", "Gold", "https://monstyrslayr.github.io/msmTools/img/island/Gold.png", false),
 
-	new Island("Ethereal Island", "Ethereal", "https://monstyrslayr.github.io/msmTools/img/island/Ethereal.png"),
-	new Island("Ethereal Workshop", "Workshop", "https://monstyrslayr.github.io/msmTools/img/island/Workshop.png"),
+	new Island(7, "Ethereal Island", "Ethereal", "https://monstyrslayr.github.io/msmTools/img/island/Ethereal.png"),
+	new Island(24, "Ethereal Workshop", "Workshop", "https://monstyrslayr.github.io/msmTools/img/island/Workshop.png"),
 
-	new Island("Fire Haven", "Haven", "https://monstyrslayr.github.io/msmTools/img/island/Haven.png"),
-	new Island("Fire Oasis", "Oasis", "https://monstyrslayr.github.io/msmTools/img/island/Oasis.png"),
+	new Island(13, "Fire Haven", "Haven", "https://monstyrslayr.github.io/msmTools/img/island/Haven.png"),
+	new Island(14, "Fire Oasis", "Oasis", "https://monstyrslayr.github.io/msmTools/img/island/Oasis.png"),
 
-	new Island("Plasma Islet", "Plasma", "https://monstyrslayr.github.io/msmTools/img/island/Plasma.png"),
-	new Island("Mech Islet", "Mech", "https://monstyrslayr.github.io/msmTools/img/island/Mech.png"),
-	new Island("Shadow Islet", "Shadow", "https://monstyrslayr.github.io/msmTools/img/island/Shadow.png"),
-	new Island("Crystal Islet", "Crystal", "https://monstyrslayr.github.io/msmTools/img/island/Crystal.png"),
-	new Island("Poison Islet", "Poison Islet", "https://monstyrslayr.github.io/msmTools/img/island/Poison.png", true, true),
+	new Island(26, "Plasma Islet", "Plasma", "https://monstyrslayr.github.io/msmTools/img/island/Plasma.png"),
+	new Island(27, "Mech Islet", "Mech", "https://monstyrslayr.github.io/msmTools/img/island/Mech.png"),
+	new Island(28, "Shadow Islet", "Shadow", "https://monstyrslayr.github.io/msmTools/img/island/Shadow.png"),
+	new Island(29, "Crystal Islet", "Crystal", "https://monstyrslayr.github.io/msmTools/img/island/Crystal.png"),
+	new Island(30, "Poison Islet", "Poison Islet", "https://monstyrslayr.github.io/msmTools/img/island/Poison.png", true, true),
 
-	new Island("Mythical Island", "Mythical", "https://monstyrslayr.github.io/msmTools/img/island/Mythical.png"),
+	new Island(23, "Mythical Island", "Mythical", "https://monstyrslayr.github.io/msmTools/img/island/Mythical.png"),
 
-	new Island("Light Island", "Light", "https://monstyrslayr.github.io/msmTools/img/island/Light.png"),
-	new Island("Psychic Island", "Psychic", "https://monstyrslayr.github.io/msmTools/img/island/Psychic.png"),
-	new Island("Faerie Island", "Faerie", "https://monstyrslayr.github.io/msmTools/img/island/Faerie.png"),
-	new Island("Bone Island", "Bone", "https://monstyrslayr.github.io/msmTools/img/island/Bone.png"),
+	new Island(18, "Light Island", "Light", "https://monstyrslayr.github.io/msmTools/img/island/Light.png"),
+	new Island(15, "Psychic Island", "Psychic", "https://monstyrslayr.github.io/msmTools/img/island/Psychic.png"),
+	new Island(16, "Faerie Island", "Faerie", "https://monstyrslayr.github.io/msmTools/img/island/Faerie.png"),
+	new Island(17, "Bone Island", "Bone", "https://monstyrslayr.github.io/msmTools/img/island/Bone.png"),
 
-	new Island("Magical Sanctum", "Sanctum", "https://monstyrslayr.github.io/msmTools/img/island/Sanctum.png"),
-	new Island("Magical Nexus", "Nexus", "https://monstyrslayr.github.io/msmTools/img/island/Nexus.png", false),
+	new Island(19, "Magical Sanctum", "Sanctum", "https://monstyrslayr.github.io/msmTools/img/island/Sanctum.png"),
+	new Island(25, "Magical Nexus", "Nexus", "https://monstyrslayr.github.io/msmTools/img/island/Nexus.png", false),
 
-	new Island("Paironormal Carnival", "Paironormal", "https://monstyrslayr.github.io/msmTools/img/island/Paironormal.png", false),
-	new Island("Seasonal Shanty", "Seasonal", "https://monstyrslayr.github.io/msmTools/img/island/Seasonal.png"),
-	new Island("Amber Island", "Amber", "https://monstyrslayr.github.io/msmTools/img/island/Amber.png"),
+	new Island(31, "Paironormal Carnival", "Paironormal", "https://monstyrslayr.github.io/msmTools/img/island/Paironormal.png", false),
+	new Island(21, "Seasonal Shanty", "Seasonal", "https://monstyrslayr.github.io/msmTools/img/island/Seasonal.png"),
+	new Island(22, "Amber Island", "Amber", "https://monstyrslayr.github.io/msmTools/img/island/Amber.png"),
 
-	new Island("Wublin Island", "Wublin", "https://monstyrslayr.github.io/msmTools/img/island/Wublin.png", false),
-	new Island("Celestial Island", "Celestial", "https://monstyrslayr.github.io/msmTools/img/island/Celestial.png", false),
+	new Island(10, "Wublin Island", "Wublin", "https://monstyrslayr.github.io/msmTools/img/island/Wublin.png", false),
+	new Island(12, "Celestial Island", "Celestial", "https://monstyrslayr.github.io/msmTools/img/island/Celestial.png", false),
 
-	new Island("Tribal Island", "Tribal", "https://monstyrslayr.github.io/msmTools/img/island/Tribal.png", false),
-	new Island("Composer Island", "Composer", "https://monstyrslayr.github.io/msmTools/img/island/Composer.png", false),
+	new Island(9, "Tribal Island", "Tribal", "https://monstyrslayr.github.io/msmTools/img/island/Tribal.png", false),
+	new Island(11, "Composer Island", "Composer", "https://monstyrslayr.github.io/msmTools/img/island/Composer.png", false),
 ];
 
 function islandNameToIsland(daStr)
@@ -280,6 +282,7 @@ const acts =
 	new Act("Waveform", "https://monstyrslayr.github.io/msmTools/img/act/Waveform_Poster.webp"),
 	new Act("LVX LVMENZ", "https://monstyrslayr.github.io/msmTools/img/act/LVX_LVMENZ_Poster.webp"),
 	new Act("Rapture in Ruins", "https://monstyrslayr.github.io/msmTools/img/act/Rapture_in_Ruins_Poster.webp"),
+	new Act("Albuquirky!", "https://monstyrslayr.github.io/msmTools/img/act/Albuquirky!_Poster.webp"),
 ];
 
 function actNameToIsland(daStr)
